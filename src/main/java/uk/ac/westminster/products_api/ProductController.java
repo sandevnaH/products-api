@@ -15,8 +15,9 @@ public class ProductController{
 
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id){
-        return productService.getProductById(id).orElse(null);
-        }
+        return productService.getProductById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
+    }
 
     // Product is abstract, so Jackson can't build it from JSON
     @PostMapping("/products")
@@ -44,4 +45,3 @@ public class ProductController{
 //        return new Product(id, "Laptop", 999.99);
 //    }
 }
-
