@@ -1,0 +1,5 @@
+# Tutorial 8 – Testing Notes
+
+1. What I tested: DigitalProductTest covers the price rule (negative price rejected) and the discount rule at both boundaries (0 and 0.20) and just outside them (-0.01 and 0.21); ProductServiceTest covers every public service method with a success and a failure case; InMemoryProductRepositoryTest covers save, findById and delete. Writing the tests revealed two missing rules – setPrice accepted negative prices and DigitalProduct.applyDiscount accepted any rate – which I then added.
+2. Why the repository is mocked: in ProductServiceTest the ProductRepository is a Mockito @Mock, so the service is tested on its own; if one of those tests fails, the bug is in a ProductService business rule, not in storage.
+3. Coverage: all 18 tests pass with ./mvnw test; ProductService and InMemoryProductRepository are fully exercised by tests, while the controllers and the HTTP layer are not yet tested (no @WebMvcTest).
