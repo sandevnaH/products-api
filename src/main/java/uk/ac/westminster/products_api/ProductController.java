@@ -1,47 +1,46 @@
 package uk.ac.westminster.products_api;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-public class ProductController{
-    @Autowired
-    private ProductService productService;
+public class ProductController {
+
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
     @GetMapping("/products")
-    public List<Product> getAllProducts(){
-        return productService.getAllProducts();}
+    public List<Product> getAllProducts() {
+        return productService.getAllProducts();
+    }
 
     @GetMapping("/products/{id}")
-    public Product getProductById(@PathVariable Long id){
-        return productService.getProductById(id)
-                .orElseThrow(() -> new ProductNotFoundException(id));
+    public Product getProductById(@PathVariable Long id) {
+        return productService.getProductById(id);
     }
 
     // Product is abstract, so Jackson can't build it from JSON
     @PostMapping("/products")
-    public Product addProduct(@RequestBody DigitalProduct product){
+    public Product addProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
     }
 
     @DeleteMapping("/products/{id}")
-    public void deleteProduct(@PathVariable Long id){
+    public void deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
     }
 
     @GetMapping("/products/search")
-    public List <Product> search(@RequestParam String name){
+    public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
     }
 
     @GetMapping("/products/summaries")
-    public List<String> getSummaries(){
+    public List<String> getSummaries() {
         return productService.getAllSummaries();
     }
-
-//    @GetMapping("/{id}")
-//    public Product getById(@PathVariable Long id){
-//        return new Product(id, "Laptop", 999.99);
-//    }
 }
